@@ -1,0 +1,34 @@
+cd ~/Desktop/rs/PROJ/prodesk\ IT/sprint-12/socketio-chat
+
+cat > .gitignore << 'EOF'
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Vercel / Render
+.vercel
+EOF
