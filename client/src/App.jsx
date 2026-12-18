@@ -3,7 +3,7 @@ import { io } from 'socket.io-client';
 import './App.css';
 
 const BACKEND_URL =
-  import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+  import.meta.env.VITE_BACKEND_URL || 'https://socketio-backend-6fj7.onrender.com';
 
 function App() {
   const [username, setUsername] = useState('');
