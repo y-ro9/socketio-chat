@@ -1,16 +1,92 @@
-# React + Vite
+# Frontend (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Real-time chat UI consuming the Socket.io backend via `socket.io-client`.
 
-Currently, two official plugins are available:
+## 🛠️ Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **React 18** — UI framework
+- **Vite** — build tooling / dev server
+- **socket.io-client** — WebSocket client
 
-## React Compiler
+## 🚀 Local Setup
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+cd client
+npm install
+npm run dev
+```
+Frontend runs on http://localhost:5173
 
-## Expanding the ESLint configuration
+## Environment Variable
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Create .env.local in client/:
+```text
+
+VITE_BACKEND_URL=http://localhost:5000
+```
+
+For production (Vercel), set:
+```text
+
+VITE_BACKEND_URL=https://socketio-backend-6fj7.onrender.com
+```
+
+## ✨ Features
+### Phase 1 — Base MVP (P0)
+
+    Persistent Socket.io connection on mount
+
+    Text input → message broadcast → DOM render
+
+### Phase 2 — Identity & Typing (P1)
+
+    Username prompt before joining
+
+    Messages formatted as [Username]: text
+
+    Typing indicator with 1500ms debounce
+
+### Phase 3 — Room Isolation (P2)
+
+    Room selector: General / Tech Support
+
+    Only messages from the subscribed room appear
+
+## 🧹 React 18 StrictMode Handling
+
+socket.disconnect() in useEffect cleanup prevents duplicate connections in dev mode:
+```jsx
+
+return () => {
+  socket.disconnect();
+  socketRef.current = null;
+};
+```
+
+## 🌐 Deployment
+
+Deployed on Vercel.
+
+    Root Directory: client
+
+    Framework Preset: Vite
+
+    Env Var: VITE_BACKEND_URL = Render backend URL
+
+Live URL: https://socketio-chat.vercel.app
+
+## 📁 Structure
+```text
+
+client/
+├── src/
+│   ├── App.jsx        # Main chat component
+│   ├── App.css        # Styles
+│   ├── main.jsx       # React entry
+│   └── index.css
+├── index.html
+├── package.json
+├── vite.config.js
+├── .gitignore
+└── README.md
+```
