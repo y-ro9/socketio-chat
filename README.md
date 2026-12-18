@@ -5,7 +5,7 @@ Fullstack real-time chat implementing **WebSocket-based bidirectional data pipel
 ## 🔗 Live URLs
 
 - **Frontend:** https://socketio-chat.vercel.app
-- **Backend:** https://socketio-backend.onrender.com
+- **Backend:** https://socketio-backend-6fj7.onrender.com
 - **Demo Video:** [paste your YouTube/Drive link]
 
 ## ✨ Features (Sprint 12 Phases)
